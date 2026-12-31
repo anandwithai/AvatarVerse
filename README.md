@@ -14,9 +14,10 @@ Visit http://localhost:8000. No dependencies, API keys or database are needed.
 
 ## Features
 
-- 110 discrete visual variations, plus palettes and custom colors.
+- 140 discrete visual variations, plus palettes and custom colors.
 - Full-body and portrait framing.
 - Eight articulated body poses; selectable tops, bottoms and footwear.
+- Fourteen Marvel and DC fan-art costume sets with independently selectable body suits and headgear.
 - Portrait zoom, backgrounds and randomized characters.
 - Undo/redo and per-section reset.
 - A local collection, stored only in the browser.
