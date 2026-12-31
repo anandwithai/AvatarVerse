@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="An original avatar studio. Create your character, your way, and export it as a PNG.">
+<title>AvatarVerse — Make yourself a character</title>
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.png">
+<style>
+:root{--paper:#f7f4ee;--white:#fffdfa;--ink:#272520;--muted:#77746b;--line:#e7e1d7;--accent:#b8482e;--accent-light:#f8e5dc;--shadow:0 12px 36px rgba(64,49,29,.06);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}*{box-sizing:border-box}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.36;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}body{margin:0;min-height:100vh}header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);background:var(--white);gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;letter-spacing:-.07em;text-decoration:none;color:var(--ink)}.brand-mark{width:38px;height:38px;background:#d66c49;color:#fff;display:grid;place-items:center;border-radius:13px;transform:rotate(-7deg);box-shadow:0 3px 0 #92391f;flex-shrink:0}.brand-mark svg{width:24px;height:24px}.header-actions{display:flex;gap:8px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--white);border-radius:11px;min-height:42px;padding:10px 15px;font-size:13px;font-weight:700;white-space:nowrap;transition:.15s}.btn:hover:not(:disabled){background:#f1ece3;transform:translateY(-1px)}.btn.primary{background:var(--ink);color:white;border-color:var(--ink)}.btn.primary:hover{background:#454139}.btn.accent{color:white;border-color:var(--accent);background:var(--accent)}.btn.accent:hover{background:#a13a23}.btn.icon{width:42px;padding:0}.btn svg,.tab svg{width:18px;height:18px;stroke-width:1.8;flex-shrink:0}.page{max-width:1450px;margin:auto;padding:30px 5vw 36px}.intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:16px}.intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3.1vw,46px);font-weight:400;letter-spacing:-.055em;margin:0 0 7px;line-height:1.05}.intro p{margin:0;color:var(--muted);font-size:14px}.studio{display:grid;grid-template-columns:minmax(320px,1.03fr) minmax(440px,1fr);gap:22px;align-items:start}.preview-panel{position:sticky;top:18px;min-width:0}.card{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.preview-card{padding:14px}.preview-top{display:flex;align-items:center;justify-content:space-between;padding:4px 3px 13px;gap:10px}.preview-top .stage-label{font-weight:750;font-size:13px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#76a083;box-shadow:0 0 0 4px #e4eee4}.tools{display:flex;gap:5px}.tools .btn{height:34px;width:36px;min-height:34px;border:0;background:transparent}.stage{position:relative;aspect-ratio:1.08;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:#e8e2d7;isolation:isolate}.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,rgba(255,255,255,.30),transparent 70%);pointer-events:none;z-index:-1}.stage canvas{width:100%;height:100%;object-fit:contain;display:block}.stage-tag{position:absolute;bottom:12px;left:12px;border:1px solid #ffffff60;background:#fffaf0c7;backdrop-filter:blur(10px);color:#675b4c;font-size:11px;padding:6px 10px;border-radius:40px;font-weight:700}.preview-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 2px}.preview-footer>div:first-child{min-width:0}.preview-footer h2{font-size:16px;letter-spacing:-.03em;margin:0 0 3px;overflow:hidden;text-overflow:ellipsis}.preview-footer p{font-size:11px;color:var(--muted);margin:0}.style-card{margin-top:16px;padding:17px 15px 15px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px}.section-heading h2{font-size:14px;letter-spacing:-.02em;margin:0;font-weight:800}.section-heading span{font-size:11px;color:var(--muted)}.style-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.style-btn{border:1px solid var(--line);background:#faf8f3;border-radius:12px;padding:4px 3px 7px;min-width:0;transition:.15s;display:flex;align-items:center;flex-direction:column;gap:3px;font-weight:700;font-size:10px}.style-btn:hover,.tile:hover{border-color:#a9a396;background:#f3eee5}.style-btn.selected,.tile.selected{border:1.5px solid var(--accent);box-shadow:0 0 0 1px var(--accent);background:#fff5ef;color:var(--accent)}.style-btn canvas{width:100%;height:auto;display:block;border-radius:7px;aspect-ratio:1}.editor{overflow:hidden;min-width:0}.editor-top{padding:22px 22px 16px}.editor-top h2{font-size:20px;font-weight:800;letter-spacing:-.045em;margin:0 0 5px}.editor-top p{font-size:12px;color:var(--muted);margin:0}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 12px;border-bottom:1px solid var(--line);gap:4px}.tab{border:0;border-bottom:2px solid transparent;display:flex;flex-direction:column;gap:7px;align-items:center;background:transparent;border-radius:10px 10px 0 0;padding:10px 3px 12px;color:var(--muted);font-size:11px;font-weight:650;min-width:0}.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:linear-gradient(transparent,#f8e9e1);font-weight:800}.tab:hover{background:#f5efe6}.editor-content{padding:20px 22px 16px;min-height:480px}.group{margin-bottom:24px}.group:last-child{margin-bottom:10px}.grouphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;gap:10px}.grouphead h3{font-size:13px;margin:0;font-weight:800;letter-spacing:-.015em}.grouphead span{font-size:11px;color:var(--muted);text-transform:capitalize}.swatches{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.swatch{border:2px solid var(--white);width:31px;height:31px;border-radius:50%;box-shadow:0 0 0 1px #ded9d0;position:relative;padding:0;transition:.15s;display:grid;place-items:center}.swatch.selected{box-shadow:0 0 0 2px var(--accent);transform:scale(1.05)}.swatch:hover{transform:scale(1.08)}.swatch.custom{background:conic-gradient(red,#ffb800,#a6cf25,#25b9fc,#9264f2,red);overflow:hidden}.swatch.custom input{opacity:0;position:absolute;width:100%;height:100%;cursor:pointer}.swatch.custom span{background:white;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;font-weight:700;color:#26221f;pointer-events:none}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tile{border:1px solid var(--line);border-radius:10px;min-width:0;background:#faf8f3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px 4px 7px;color:var(--ink);font-size:10px;font-weight:650;transition:.12s}.tile canvas{width:100%;aspect-ratio:1.28;object-fit:contain;display:block;border-radius:7px}.tile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.texttile{min-height:37px;padding:9px 6px;justify-content:center;border-radius:8px}.inline-control{display:flex;align-items:center;gap:12px}.inline-control input{width:100%;min-width:0;accent-color:var(--accent)}.inline-control output{font-size:12px;font-weight:750;min-width:34px}.editor-bottom{border-top:1px solid var(--line);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.editor-bottom button{border:0;background:transparent;text-decoration:underline;color:var(--muted);font-size:12px;padding:5px 0}.editor-bottom small{font-size:11px;color:var(--muted)}.gallery-panel{margin-top:18px;padding:16px}.gallery-panel[hidden]{display:none}.gallery-empty{color:var(--muted);font-size:12px;margin:7px 0}.gallery-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.saved{position:relative;background:#f4f0e9;border:1px solid var(--line);border-radius:10px;padding:4px;min-width:0}.saved button.load{width:100%;border:0;background:transparent;padding:0;text-align:left}.saved canvas{display:block;width:100%;aspect-ratio:1;border-radius:7px}.saved .load span{display:block;margin:6px 4px 4px;font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.remove{position:absolute;top:7px;right:7px;width:25px;height:25px;background:#fffefa;border:0;border-radius:50%;font-size:15px}.modal{border:1px solid var(--line);border-radius:18px;background:var(--white);color:var(--ink);padding:22px;max-width:430px;width:calc(100% - 28px);box-shadow:0 20px 80px #0004}.modal::backdrop{background:#29231e66;backdrop-filter:blur(3px)}.modal h2{margin:0 0 10px;font-size:21px;letter-spacing:-.04em}.modal p{font-size:13px;color:var(--muted);line-height:1.5}.modal label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}.modal input[type=text],.modal select{background:#f7f4ed;border:1px solid var(--line);border-radius:9px;width:100%;min-height:42px;color:var(--ink);padding:9px 12px}.modal .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.modal .check{display:flex;align-items:center;gap:8px;font-weight:550;font-size:13px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:12px 18px;border-radius:50px;font-size:13px;font-weight:650;box-shadow:0 8px 24px #0002;z-index:10;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:95vw}.toast.show{transform:translate(-50%,0);opacity:1}.mobile-preview{display:none}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:24px}.stage.transparent{background-color:#fff;background-image:conic-gradient(#e4ded5 25%,#fff 0 50%,#e4ded5 0 75%,#fff 0);background-size:24px 24px}
+@media(min-width:1500px){.page{padding-inline:60px}}@media(max-width:1000px){.page{padding:24px 3vw}header{padding:0 3vw}.studio{gap:14px;grid-template-columns:minmax(300px,.9fr) minmax(390px,1fr)}.editor-content{padding:18px 16px}.editor-top{padding:20px 16px 12px}.style-grid{grid-template-columns:repeat(3,1fr)}.style-btn canvas{max-height:65px;width:65px}.style-btn{flex-direction:row;justify-content:center;padding:5px;gap:2px}}@media(max-width:760px){header{height:62px;padding:0 14px}.brand{font-size:19px}.brand-mark{width:33px;height:33px}.header-actions .btn{min-height:36px;padding:7px 10px;font-size:12px}.header-actions .btn svg{width:15px;height:15px}.page{padding:20px 13px 32px}.intro{margin-bottom:14px}.intro h1{font-size:34px}.intro p{font-size:12px;line-height:1.4}.intro .btn{font-size:11px;min-height:36px;padding:6px 9px}.studio{display:flex;flex-direction:column;gap:14px}.preview-panel,.editor{width:100%;position:static}.preview-card{padding:10px}.stage{aspect-ratio:1.25;max-height:430px}.style-card{margin-top:12px;padding:12px}.style-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.style-btn{flex-direction:column;padding:3px 2px 6px;font-size:9px}.style-btn canvas{width:100%;max-height:none}.editor-content{min-height:0;padding:18px 15px}.tabs{padding:0 7px}.tab{font-size:10px}.editor-top{padding:18px 15px 10px}.editor-bottom{padding:12px 15px}.gallery-panel{margin-top:12px}.preview-footer .btn{min-height:37px;padding:8px 11px}.foot{margin-top:18px}}@media(max-width:760px){.mobile-preview{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:7px 10px;width:100%;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #34282212}.mobile-preview canvas{width:54px;height:54px;border-radius:8px}.mobile-preview div{flex:1;min-width:0}.mobile-preview strong{display:block;font-size:13px}.mobile-preview small{color:var(--muted);font-size:11px}.mobile-preview .btn{min-height:33px;padding:6px 10px;font-size:11px}}@media(max-width:360px){.brand{font-size:17px}.header-actions .btn .text{display:none}.style-grid{gap:4px}.tile{font-size:9px}.tabs{gap:2px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="/" aria-label="AvatarVerse home"><span class="brand-mark"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M7 12c0-5 3-8 7-8s7 3 7 8v3c0 4-3 7-7 7s-7-3-7-7z"/><path d="M11 13h.1m6 0h.1M11 17q3 3 6 0M3 9l2-2m20 0 1 3"/></svg></span>AvatarVerse</a>
+<div class="header-actions"><button class="btn" id="galleryToggle" aria-expanded="false"><span data-icon="collection"></span><span class="text">My avatars</span></button><button class="btn primary" id="exportTop"><span data-icon="download"></span><span class="text">Export</span></button></div>
+</header>
+<main class="page">
+<div class="intro"><div><h1>Make yourself a character.</h1><p>Choose a style, then make every little detail yours.</p></div><button class="btn" id="random"><span data-icon="shuffle"></span> Surprise me</button></div>
+<div class="studio">
+<section class="preview-panel" aria-label="Avatar preview">
+<div class="card preview-card">
+<div class="preview-top"><span class="stage-label"><span class="dot"></span>Live preview</span><div class="tools"><button class="btn icon" id="undo" title="Undo" aria-label="Undo"><span data-icon="undo"></span></button><button class="btn icon" id="redo" title="Redo" aria-label="Redo"><span data-icon="redo"></span></button><button class="btn icon" id="reset" title="Reset avatar" aria-label="Reset avatar"><span data-icon="reset"></span></button></div></div>
+<div class="stage" id="stage"><canvas id="avatar" width="640" height="640" aria-label="Your customized avatar"></canvas><span class="stage-tag" id="styleTag">Studio</span></div>
+<div class="preview-footer"><div><h2 id="avatarName">Untitled avatar</h2><p>All artwork rendered on your device.</p></div><button class="btn accent" id="save"><span data-icon="save"></span> Save avatar</button></div>
+</div>
+<div class="card style-card"><div class="section-heading"><h2>Illustration style</h2><span>6 unique looks</span></div><div class="style-grid" id="styles"></div></div>
+<div class="card gallery-panel" id="gallery" hidden><div class="section-heading"><h2>My collection</h2><button class="btn" id="importBtn" style="min-height:30px;padding:5px 9px;font-size:11px">Import JSON</button></div><input type="file" accept=".json,application/json" id="importFile" hidden><div class="gallery-list" id="galleryList"></div><p class="gallery-empty" id="galleryEmpty">Save an avatar to start your collection.</p></div>
+</section>
+<div class="mobile-preview"><canvas id="miniAvatar" width="128" height="128" aria-hidden="true"></canvas><div><strong>Live preview</strong><small id="miniStyle">Studio</small></div><button id="backPreview" class="btn">View portrait ↑</button></div><section class="card editor" aria-label="Avatar customization">
+<div class="editor-top"><h2>Character details</h2><p>Mix and match features to create your own look.</p></div>
+<nav class="tabs" id="tabs" aria-label="Customization sections"></nav>
+<div class="editor-content" id="editor"></div>
+<div class="editor-bottom"><small>Changes are saved automatically on this device.</small><button id="clearSection">Reset section</button></div>
+</section>
+</div>
+<p class="foot">AvatarVerse · Make it yours. No account required.</p>
+</main>
+<dialog class="modal" id="saveDialog"><form id="saveForm"><h2>Save your avatar</h2><p>Keep a named version in your collection to revisit later.</p><label for="nameInput">Avatar name</label><input type="text" id="nameInput" maxlength="48" required placeholder="e.g. Anand"><div class="modal-actions"><button type="button" class="btn" data-close="saveDialog">Cancel</button><button class="btn accent" type="submit">Save avatar</button></div></form></dialog>
+<dialog class="modal" id="exportDialog"><form id="exportForm"><h2>Export your avatar</h2><p>Download a crisp image for profile pictures, chats and your own projects.</p><label for="exportFormat">Format</label><select id="exportFormat"><option value="png">PNG image</option><option value="json">Editable avatar (.json)</option></select><div id="imageOptions"><label for="exportSize">Image size</label><select id="exportSize"><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048</option></select><label class="check"><input type="checkbox" id="transparent"> Transparent background</label></div><div class="modal-actions"><button type="button" class="btn" data-close="exportDialog">Cancel</button><button class="btn primary" type="submit"><span data-icon="download"></span> Download</button></div></form></dialog>
+<div class="toast" role="status" id="toast"></div>
+<script>
+const icons={collection:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',shuffle:'<path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2c2 0 3-2 5-5m4-4c1-2 2-3 4-3h3m-4-4 4 4-4 4"/>',undo:'<path d="M4 10h11a5 5 0 0 1 0 10H9M8 5l-5 5 5 5"/>',redo:'<path d="M20 10H9a5 5 0 0 0 0 10h6m1-15 5 5-5 5"/>',reset:'<path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/>',save:'<path d="M5 3h14v18l-7-4-7 4z"/>',face:'<path d="M5 10c0-5 3-7 7-7s7 2 7 7v4a7 7 0 0 1-14 0z"/><path d="M9 12h.1m6 0h.1m-6 4q3 3 6 0"/>',hair:'<path d="M4 13v-3a8 8 0 0 1 16 0v3M4 12q4 0 8-6 4 6 8 6M5 15l-1 5m15-5 1 5"/>',eyes:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/>',shirt:'<path d="M8 3 3 7l-1 5 5 2v7h10v-7l5-2-1-5-5-4q-4 5-8 0z"/>',glasses:'<circle cx="6" cy="13" r="5"/><circle cx="18" cy="13" r="5"/><path d="M11 13q1-3 2 0"/>',background:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/>'};
+const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[n]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const S={Studio:{line:'#492e2a',w:1.8,scale:1,eye:1,shade:true},Clay:{line:'#8c583d',w:.5,scale:1.03,eye:1.12,shade:true},Ink:{line:'#2d2928',w:3,scale:.98,eye:.83,mono:true},Chibi:{line:'#52363b',w:2.6,scale:1.12,eye:1.45,shade:false},Comic:{line:'#211c24',w:4.2,scale:.97,eye:.88,shade:false},Pixel:{line:'#3a2d38',w:2.5,scale:1.02,eye:1.08,shade:false}};
+const skin=['#f5dabd','#efd0aa','#e4b58c','#d39a70','#b87b51','#a76646','#8d5039','#654130','#462b27','#b98c83'];
+const hairColors=['#231c1d','#42312d','#624035','#865134','#b16c43','#d7a451','#ecd49b','#8d8a83','#dfdfd8','#ac4a42','#ae77ad','#486a94','#538d76'];
+const eyeColors=['#332c29','#70472a','#aa7951','#557f57','#5789ac','#8493a1','#9b73a6','#222127'];
+const clothesColors=['#395a63','#6f8672','#bc6855','#e7bb6c','#bfa1c9','#e5ded0','#30343a','#727a9a','#a84742','#b4c8cd','#f2a9b8'];
+const backColors=['#e9c5a5','#e6d4b3','#b9d3c1','#c2d1df','#d8c8e7','#ecb7af','#e9e4da','#80a8a5','#efc96c','#353a4a','#ffffff'];
+const opts={
+shape:['Oval','Round','Square','Heart','Diamond','Long'],hair:['Sweep','Side part','Wavy','Curly','Afro','Bob','Long','Bun','Ponytail','Braids','Spiky','Buzz cut','Undercut','Bald'],brows:['Soft','Straight','Arch','Bold','Angled','Tiny'],eyes:['Bright','Almond','Round','Sleepy','Happy','Wink','Wide','Dot'],nose:['Button','Classic','Long','Wide','Upturned'],mouth:['Smile','Grin','Neutral','Smirk','Open','Pout','Laugh'],beard:['None','Stubble','Mustache','Goatee','Full beard','Chin strap'],marks:['None','Freckles','Blush','Mole','Bandage','Scar'],outfit:['Crewneck','Hoodie','T-shirt','Collared','Jacket','Turtleneck','Blazer','Overalls'],glasses:['None','Round','Square','Aviator','Cat-eye','Shades'],earrings:['None','Studs','Hoops','Drop','Single hoop'],headwear:['None','Beanie','Cap','Beret','Headphones','Headband'],background:['Solid','Halo','Gradient','Dots','Sunburst','Checker','Waves','Transparent']
+};
+const defaults={style:'Studio',shape:'Oval',skin:skin[3],hair:'Sweep',hairColor:hairColors[1],brows:'Soft',eyes:'Bright',eyeColor:eyeColors[1],nose:'Button',mouth:'Smile',beard:'None',marks:'None',outfit:'Crewneck',clothesColor:clothesColors[0],glasses:'None',earrings:'None',headwear:'None',accentColor:'#d9b05c',background:'Halo',bgColor:backColors[0],zoom:100,name:'Untitled avatar'};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function normalize(obj){let out={...defaults};if(!obj||typeof obj!=='object')return out;for(const key in defaults){let v=obj[key];if(key==='style'&&Object.hasOwn(S,v))out[key]=v;else if(opts[key]&&opts[key].includes(v))out[key]=v;else if((/Color$/.test(key)||key==='skin')&&typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v))out[key]=v;else if(key==='zoom'&&Number.isFinite(v))out.zoom=Math.min(125,Math.max(80,v));else if(key==='name'&&typeof v==='string')out.name=v.trim().slice(0,48)||defaults.name}return out}
+const storage={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+let state=normalize(storage.get('av-current-v1',defaults)),history=[],future=[],active='face',saved=storage.get('av-gallery-v1',[]);if(!Array.isArray(saved))saved=[];saved=saved.filter(a=>a&&a.id&&a.state).map(a=>({id:a.id,state:normalize(a.state)})).slice(0,40);
+function hexMix(hex,other,t){let a=parseInt(hex.slice(1),16),b=parseInt(other.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((a>>s)&255)*(1-t)+((b>>s)&255)*t).toString(16).padStart(2,'0')).join('')}
+const lighten=(c,t=.2)=>hexMix(c,'#ffffff',t),darken=(c,t=.2)=>hexMix(c,'#201516',t);
+function drawAvatar(canvas,a,config={}){
+let st=S[a.style]||S.Studio, pixel=a.style==='Pixel'&&!config.raw, target=canvas, work=canvas;
+if(pixel){work=document.createElement('canvas');work.width=work.height=72}
+const c=work.getContext('2d'); const W=work.width,H=work.height;
+c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.scale(W/512,H/512);c.lineCap='round';c.lineJoin='round';
+let ink=st.mono?'#292629':st.line,sc=a.skin,hc=a.hairColor,cc=a.clothesColor,ec=a.eyeColor,ac=a.accentColor;
+if(st.mono){sc='#f8f3e8';hc='#393433';cc='#d9d4c9';ec='#332d2c';ac='#827d76'}
+function fillStroke(fill,stroke=ink,w=st.w){if(fill){c.fillStyle=fill;c.fill()}if(stroke&&w){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}}
+function path(d,fill,stroke=ink,w=st.w){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke&&w){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}}
+function ellipse(x,y,rx,ry,f,stroke=ink,w=st.w,angle=0){c.beginPath();c.ellipse(x,y,rx,ry,angle,0,Math.PI*2);fillStroke(f,stroke,w)}
+function line(d,col=ink,w=st.w){path(d,null,col,w)}
+function rect(x,y,w,h,r,f,stroke=ink,sw=st.w){c.beginPath();c.roundRect(x,y,w,h,r);fillStroke(f,stroke,sw)}
+function grad(x1,y1,x2,y2,a,b){let g=c.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function radial(x,y,r,a,b){let g=c.createRadialGradient(x,y,4,x,y,r);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+const shadow=darken(sc,.19), hairShade=darken(hc,.25),hairHi=lighten(hc,.24);
+const faceFill=a.style==='Clay'?radial(224,169,215,lighten(sc,.37),darken(sc,.26)):st.shade?grad(156,135,351,341,lighten(sc,.12),darken(sc,.08)):sc;
+const hairFill=a.style==='Clay'?radial(218,99,205,lighten(hc,.38),darken(hc,.32)):st.shade?grad(170,74,324,256,hairHi,hairShade):hc;
+const clothFill=a.style==='Clay'?radial(226,422,240,lighten(cc,.35),darken(cc,.3)):st.shade?grad(125,377,391,530,lighten(cc,.15),darken(cc,.18)):cc;
+let bg=a.bgColor;
+if(a.background!=='Transparent'&&!config.transparent){
+c.fillStyle=bg;c.fillRect(0,0,512,512);
+if(a.background==='Gradient'){c.fillStyle=grad(0,0,512,512,lighten(bg,.46),darken(bg,.22));c.fillRect(0,0,512,512)}
+if(a.background==='Halo'){ellipse(256,239,182,182,lighten(bg,.41),null);ellipse(256,239,196,196,null,lighten(bg,.32),2)}
+if(a.background==='Dots'){for(let y=20;y<512;y+=33)for(let x=20;x<512;x+=33)ellipse(x+(y%2)*7,y,2.3,2.3,darken(bg,.17),null)}
+if(a.background==='Sunburst'){for(let i=0;i<16;i++){let t=i*Math.PI/8;path('M256 250 L'+(256+510*Math.cos(t))+' '+(250+510*Math.sin(t))+' L'+(256+510*Math.cos(t+.11))+' '+(250+510*Math.sin(t+.11))+' Z',lighten(bg,.37),null)}}
+if(a.background==='Checker'){for(let y=0;y<8;y++)for(let x=0;x<8;x++)if((x+y)%2===0){c.fillStyle=lighten(bg,.23);c.fillRect(x*64,y*64,64,64)}}
+if(a.background==='Waves'){for(let y=-20;y<540;y+=48)line('M-20 '+y+' Q108 '+(y-45)+' 256 '+y+' T532 '+y,darken(bg,.14),5)}
+}
+let zoom=a.zoom/100;c.translate(256,256);c.scale(zoom,zoom);c.translate(-256,-256);
+if(st.shade){ellipse(256,497,166,14,'#34282218',null)}
+// rear hair and silhouette
+const longHair=['Long','Bob','Ponytail','Braids'].includes(a.hair);
+if(longHair){if(a.hair==='Long')path('M141 189 Q124 119 175 91 Q256 49 337 91 Q385 123 371 209 L395 365 Q363 392 331 352 L181 352 Q143 389 119 357 Z',hairFill);if(a.hair==='Bob')path('M135 185 Q130 88 256 88 Q382 88 378 185 L371 316 Q319 340 256 319 Q195 340 141 316Z',hairFill);if(a.hair==='Ponytail'){path('M320 115 Q399 87 411 162 Q429 248 377 300 Q384 243 350 222 Q324 201 320 115Z',hairFill);line('M361 128 Q399 174 377 232',hairHi,3)}if(a.hair==='Braids'){for(let side of [-1,1])for(let i=0;i<6;i++)ellipse(256+side*(109+i*3),210+i*24,16,20,hairFill,ink,st.w,side*.2);for(let side of [-1,1])rect(256+side*125-12,339,24,8,4,ac)}}
+if(a.hair==='Bun'){ellipse(256,73,52,44,hairFill);line('M219 68 Q255 37 295 67',hairHi,3);rect(230,101,52,11,5,ac)}
+// shoulders, clothing silhouette
+path('M91 512 L100 473 Q105 413 167 391 L213 373 L299 373 L345 391 Q407 413 412 473 L421 512 Z',clothFill,ink,st.w+0.5);
+path('M215 333 L213 379 Q256 417 299 379 L297 333Z',st.shade?grad(210,340,299,393,shadow,sc):sc);
+if(a.outfit==='Crewneck'||a.outfit==='T-shirt'){path('M209 375 Q256 409 303 375 L316 384 Q256 434 196 384Z',darken(cc,.14),ink,st.w);line('M144 453 L143 512 M368 453 L369 512',darken(cc,.23),1.6);if(a.outfit==='T-shirt'){line('M99 482 L155 490 M413 482 L357 490',ink,2);line('M326 436 L352 436 L352 459 Q339 468 326 459Z',darken(cc,.25),1.7)}}
+if(a.outfit==='Hoodie'){path('M198 376 Q170 385 162 421 Q201 452 256 430 Q311 452 350 421 Q342 385 314 376 Q294 410 256 410 Q218 410 198 376Z',darken(cc,.09));line('M224 429 L218 482 M288 429 L294 482',lighten(cc,.58),3);ellipse(218,482,2.5,4,ink,null);ellipse(294,482,2.5,4,ink,null);line('M206 490 L193 512 M306 490 L319 512',darken(cc,.3),2)}
+if(a.outfit==='Collared'){path('M211 374 L256 414 L229 441 L190 388Z',lighten(cc,.22));path('M301 374 L256 414 L283 441 L322 388Z',lighten(cc,.22));line('M256 416 V512',darken(cc,.36),2);for(let y=446;y<512;y+=22)ellipse(262,y,3,3,lighten(cc,.4),ink,.8)}
+if(a.outfit==='Jacket'||a.outfit==='Blazer'){path('M207 377 L256 422 L305 377 L324 512 L188 512Z',st.mono?'#fff':lighten(cc,.73));path('M206 378 L233 415 L213 438 L241 512 L165 512 L178 390Z',clothFill);path('M306 378 L279 415 L299 438 L271 512 L347 512 L334 390Z',clothFill);if(a.outfit==='Jacket'){line('M256 422 V512',ink,4);for(let y=435;y<512;y+=12)line('M252 '+y+' h8',lighten(cc,.5),1.5)}else{ellipse(277,485,4,4,ac,ink,1);line('M315 453 h28',ink,2.5)}}
+if(a.outfit==='Turtleneck'){rect(207,352,98,64,18,clothFill);for(let x=218;x<303;x+=10)line('M'+x+' 364 V405',darken(cc,.19),1.4)}
+if(a.outfit==='Overalls'){path('M174 391 L199 383 L213 448 L299 448 L313 383 L338 391 L328 512 L184 512Z',darken(cc,.23));ellipse(205,451,5,5,ac);ellipse(307,451,5,5,ac);rect(228,469,56,35,7,lighten(cc,.09),ink,1.4)}
+// transform for head styles
+c.save();c.translate(256,232);c.scale(st.scale*(a.style==='Chibi'?1.09:1),st.scale*(a.style==='Chibi'?.95:1));c.translate(-256,-232);
+let faceShapes={
+Oval:'M156 168 Q156 91 256 88 Q356 91 356 168 L352 250 Q345 320 294 353 Q256 373 218 353 Q167 320 160 250Z',
+Round:'M145 172 Q147 89 256 89 Q365 89 367 172 L364 245 Q358 326 256 354 Q154 326 148 245Z',
+Square:'M151 158 Q151 91 256 89 Q361 91 361 158 L359 275 Q357 324 307 349 Q256 362 205 349 Q155 324 153 275Z',
+Heart:'M145 170 Q145 87 256 92 Q367 87 367 170 L352 258 Q326 315 274 358 Q256 369 238 358 Q186 315 160 258Z',
+Diamond:'M173 147 Q188 88 256 89 Q324 88 339 147 L366 230 Q352 283 291 344 Q256 369 221 344 Q160 283 146 230Z',
+Long:'M165 149 Q165 87 256 88 Q347 87 347 149 L346 264 Q332 340 289 364 Q256 378 223 364 Q180 340 166 264Z'};
+let fd=faceShapes[a.shape],side=a.shape==='Round'||a.shape==='Heart'?104:a.shape==='Long'?91:99;
+// ears
+for(let k of [-1,1]){let x=256+k*side;ellipse(x,239,23,33,sc,ink,st.w,k*-.13);ellipse(x+k*5,239,10,18,shadow,null,0,k*-.13);line('M'+(x+k*5)+' 229 q'+(-k*13)+' 5 '+(-k*7)+' 21',darken(sc,.27),1.6)}
+path(fd,faceFill,ink,st.w+0.7);
+// subtle contour accents
+if(st.shade){ellipse(194,264,22,13,radial(194,264,23,hexMix(sc,'#e58a7c',.32),hexMix(sc,'#e58a7c',.08)),null);ellipse(318,264,22,13,radial(318,264,23,hexMix(sc,'#e58a7c',.32),hexMix(sc,'#e58a7c',.08)),null);line('M218 344 Q256 362 294 344',darken(sc,.12),2)}
+if(a.style==='Comic'){path('M154 227 Q177 300 218 337 L245 359 Q193 346 169 307Z',darken(sc,.18),null);path('M274 98 Q350 123 354 197 L351 250 Q347 300 309 338 Q346 250 328 170Z',darken(sc,.15),null)}
+if(a.style==='Ink'){for(let i=0;i<8;i++)line('M'+(166+i*4)+' '+(262+i*7)+' l12 -5', '#7e7770',.7)}
+// eyebrow shapes
+let browPaths={Soft:'M178 200 Q199 187 222 199',Straight:'M179 198 L222 198',Arch:'M177 201 Q198 178 223 196',Bold:'M176 201 Q198 183 224 197',Angled:'M177 191 L223 205',Tiny:'M190 198 L212 198'};
+for(let k of [-1,1]){c.save();if(k===1){c.translate(512,0);c.scale(-1,1)}line(browPaths[a.brows],hc,a.brows==='Bold'?7:a.brows==='Tiny'?3:4.5);c.restore()}
+// eyes
+function drawEye(x,y,right){c.save();c.translate(x,y);c.scale(st.eye,st.eye);let type=a.eyes;if(type==='Wink'&&right)type='Happy';let whites=st.mono?'#fffdf7':'#fffaf0';
+if(type==='Dot'){ellipse(0,0,6.8,9.2,ink,null);ellipse(-2,-3,1.8,2,'white',null)}
+else if(type==='Happy'){line('M-18 3 Q0 -13 18 3',ink,3.5)}
+else if(type==='Sleepy'){path('M-22 0 Q0 9 22 0 Q10 15 -7 13 Q-17 9 -22 0Z',whites,ink,1.7);ellipse(1,4,7,7,ec,null);line('M-22 0 Q0 9 22 0',ink,3)}
+else{let ry=type==='Wide'?19:type==='Round'?17:type==='Almond'?10:13;let rx=type==='Round'?17:type==='Wide'?21:22;if(a.style==='Chibi'){ry*=1.24;rx*=.84;}let e='M-'+rx+' 0 Q0 -'+(ry*1.52)+' '+rx+' 0 Q0 '+(ry*1.52)+' -'+rx+' 0Z';path(e,whites,ink,1.8);ellipse(0,0,Math.min(ry*.82,11),Math.min(ry*.95,13),ec,ink,1);ellipse(0,0,Math.min(ry*.43,6),Math.min(ry*.55,7.5),'#242127',null);ellipse(-3.8,-4.6,3.1,3.5,'#fff',null);ellipse(4,4,1.4,1.4,'#fff9',null);line('M-'+rx+' 0 Q0 -'+(ry*1.52)+' '+rx+' 0',ink,2.5);if(a.style==='Chibi')line('M-'+rx+' 0 l-4 -5',ink,2.2)}
+c.restore()}
+drawEye(201,a.style==='Chibi'?232:226,false);drawEye(311,a.style==='Chibi'?232:226,true);
+// nose
+let noseColor=darken(sc,.31);
+if(a.nose==='Button'){line('M253 239 Q249 253 244 260 Q252 266 262 261',noseColor,2);ellipse(255,261,8,3,lighten(sc,.12),null)}
+if(a.nose==='Classic'){line('M254 233 Q254 249 246 259 Q249 269 264 262 M267 261 h3',noseColor,2.4)}
+if(a.nose==='Long'){path('M254 231 Q249 250 243 267 Q252 275 267 267 L264 259',lighten(sc,.08),noseColor,2.1)}
+if(a.nose==='Wide'){line('M246 246 Q236 254 239 264 Q245 269 253 264 Q261 269 270 264 Q275 256 266 247',noseColor,2.6)}
+if(a.nose==='Upturned'){line('M246 253 Q256 243 266 253 M242 261 Q247 257 251 261 M261 261 Q266 257 270 261',noseColor,2.3)}
+// facial hair
+if(a.beard==='Stubble'){for(let y=280;y<349;y+=7)for(let x=180;x<335;x+=7){let z=(x-256)/77,yy=(y-283)/67;if(z*z+yy*yy<1.03&&(Math.abs(x-256)>28||y>318))ellipse(x+(y%3),y,1.1,1.5,hexMix(hc,sc,.4),null)}}
+if(a.beard==='Full beard'){path('M165 253 Q174 283 187 287 L204 280 Q224 301 256 301 Q288 301 308 280 L325 287 Q338 283 347 253 Q340 333 292 357 Q256 375 220 357 Q172 333 165 253Z',hairFill);path('M217 279 Q237 269 256 282 Q275 269 295 279 Q286 293 256 292 Q226 293 217 279Z',hairFill);for(let i=0;i<5;i++)line('M'+(222+i*17)+' 326 q5 12 3 23',hairHi,1.2)}
+if(a.beard==='Chin strap')path('M165 253 Q179 313 224 341 Q256 361 288 341 Q333 313 347 253 Q342 331 292 355 Q256 371 220 355 Q170 331 165 253Z',hairFill);
+if(a.beard==='Goatee')path('M225 315 Q256 325 287 315 Q283 349 256 360 Q229 349 225 315Z',hairFill);
+if(a.beard==='Mustache'||a.beard==='Goatee'){path('M256 283 Q242 268 229 275 Q218 283 211 276 Q213 292 233 293 Q246 293 256 287 Q266 293 279 293 Q299 292 301 276 Q294 283 283 275 Q270 268 256 283Z',hairFill)}
+// expression
+let lip=st.mono?'#393332':darken(hexMix(sc,'#bc5c59',.62),.08), inside='#642d31', tongue='#d88080';
+if(a.mouth==='Smile'){line('M232 299 Q256 321 280 299',lip,3.4);line('M247 321 Q256 324 265 321',darken(sc,.15),1.5)}
+if(a.mouth==='Grin'){path('M226 294 Q256 304 286 294 Q278 322 256 324 Q234 322 226 294Z',inside,lip,2);path('M231 298 Q256 306 281 298 L277 308 Q256 315 235 308Z','#fff9e9',null)}
+if(a.mouth==='Neutral')line('M237 306 Q256 303 275 306',lip,3);
+if(a.mouth==='Smirk')line('M235 306 Q259 316 281 294',lip,3.3);
+if(a.mouth==='Open'){ellipse(256,307,18,12,inside,lip,2);ellipse(256,313,11,4,tongue,null)}
+if(a.mouth==='Pout'){path('M239 305 Q250 292 256 299 Q262 292 273 305 Q256 321 239 305Z',lip,lip,1.5);line('M241 305 Q256 308 271 305',inside,1.4)}
+if(a.mouth==='Laugh'){path('M225 293 Q256 311 287 293 Q281 331 256 332 Q231 331 225 293Z',inside,lip,2);path('M230 298 Q256 311 282 298 L279 310 Q256 321 233 310Z','#fffaf0',null);ellipse(256,324,12,5,tongue,null)}
+// face marks
+if(a.marks==='Freckles'){for(let s of [-1,1])for(let i=0;i<7;i++){let x=256+s*(38+(i%4)*8),y=257+Math.floor(i/4)*8+(i%3)*3;ellipse(x,y,1.9,1.5,darken(sc,.36),null)}}
+if(a.marks==='Blush'||(a.style==='Chibi'&&a.marks==='None')){for(let s of [-1,1]){ellipse(256+s*65,264,17,9,hexMix(sc,'#ed858e',.75),null);for(let i=-1;i<=1;i++)line('M'+(256+s*65+i*7)+' 259 l-3 9',lighten(sc,.1),1.2)}}
+if(a.marks==='Mole')ellipse(302,281,3,3,darken(sc,.61),null);
+if(a.marks==='Bandage'){c.save();c.translate(318,270);c.rotate(-.22);rect(-22,-9,44,18,6,'#edc49d',noseColor,1.3);rect(-10,-7,20,14,2,'#f6d6b3',null);for(let i of [-15,15])for(let j of [-3,3])ellipse(i,j,1,1,noseColor,null);c.restore()}
+if(a.marks==='Scar'){line('M318 249 L302 278',darken(sc,.42),2);for(let i=0;i<3;i++)line('M'+(316-i*5)+' '+(255+i*7)+' l-6 -3',darken(sc,.4),1.2)}
+// front hair
+let hairD={
+Sweep:'M144 211 Q125 131 163 93 Q202 57 268 69 Q323 40 353 91 Q386 136 362 211 L344 184 Q344 139 319 126 Q276 171 187 153 Q171 169 169 219Z',
+'Side part':'M147 205 Q122 121 174 91 Q233 58 292 82 Q350 71 365 126 Q374 165 360 210 L340 204 L332 148 Q296 138 285 110 Q242 139 173 157 L171 215Z',
+Wavy:'M145 214 Q121 190 139 162 Q123 122 157 112 Q157 76 200 79 Q229 52 259 73 Q295 52 323 77 Q368 77 367 111 Q396 135 374 161 Q386 192 362 213 L342 205 Q340 155 315 142 Q292 159 266 145 Q246 163 216 146 Q195 172 174 154 L168 216Z',
+Curly:'M146 213 Q122 202 134 175 Q111 149 133 128 Q122 98 157 93 Q159 63 190 76 Q214 48 241 65 Q266 42 291 66 Q330 51 344 80 Q380 80 380 112 Q409 134 380 157 Q395 193 365 213 L342 211 Q350 173 323 156 Q299 179 280 153 Q254 181 235 153 Q209 181 190 155 Q170 170 170 216Z',
+Afro:'M143 218 Q97 211 106 172 Q76 154 101 120 Q91 82 126 68 Q133 28 173 41 Q204 9 237 38 Q274 7 302 38 Q343 21 359 57 Q403 52 410 93 Q440 119 415 150 Q430 190 376 218 L344 212 Q344 150 318 135 Q256 151 194 135 Q168 150 168 218Z',
+Bob:'M144 233 Q121 150 149 113 Q174 69 256 74 Q338 69 363 113 Q391 150 368 233 L340 248 L340 152 Q277 157 248 120 Q219 152 172 159 L170 248Z',
+Long:'M141 222 Q127 150 145 109 Q176 65 256 76 Q336 65 367 109 Q385 150 371 222 L348 246 L340 155 Q282 145 255 113 Q229 145 172 155 L164 246Z',
+Bun:'M148 209 Q125 142 160 106 Q197 69 256 83 Q315 69 352 106 Q387 142 364 209 L343 205 L334 145 Q282 134 256 112 Q230 134 178 145 L169 205Z',
+Ponytail:'M146 210 Q126 140 161 101 Q194 63 256 83 Q318 63 351 101 Q386 140 366 210 L343 207 L333 146 Q294 138 268 113 Q223 149 177 152 L170 210Z',
+Braids:'M144 212 Q128 151 160 105 Q192 71 256 78 Q320 71 352 105 Q384 151 368 212 L342 213 L335 151 Q291 142 256 108 Q221 142 177 151 L170 213Z',
+Spiky:'M146 215 L131 143 L141 107 L128 65 L185 92 L190 47 L228 79 L253 36 L278 76 L315 42 L316 88 L370 65 L356 108 L380 144 L365 215 L341 201 L331 146 Q282 166 245 128 Q216 159 177 148 L169 211Z',
+'Buzz cut':'M150 201 Q139 155 154 118 Q181 83 256 83 Q331 83 358 118 Q373 155 362 201 L342 195 Q339 143 318 129 Q256 115 194 129 Q173 143 170 195Z',
+Undercut:'M146 203 Q139 168 148 144 L155 123 Q136 93 181 78 Q229 50 286 77 Q335 55 361 86 Q388 126 363 203 L341 194 L334 146 Q272 159 222 126 Q203 151 172 145 L171 194Z'};
+if(hairD[a.hair]){path(hairD[a.hair],hairFill,ink,st.w+0.6);
+if(['Curly','Afro'].includes(a.hair)){for(let i=0;i<15;i++){let x=154+(i%5)*48+(i%2)*4,y=93+Math.floor(i/5)*23-(i%3)*5;line('M'+(x-8)+' '+y+' q-9 -12 7 -15 q14 2 6 12',hairHi,1.8)}}
+else if(a.hair==='Buzz cut'){for(let i=0;i<45;i++){let x=171+(i%15)*12,y=97+Math.floor(i/15)*10+Math.abs(x-256)*.17;ellipse(x,y,1.4,1.5,hairHi,null)}}
+else if(a.hair==='Braids'){for(let x=180;x<339;x+=22)line('M256 92 Q'+x+' 105 '+x+' 153',hairHi,2)}
+else{line('M170 124 Q220 82 293 96',hairHi,st.mono?1.6:3);line('M180 137 Q230 101 312 105',hairHi,st.mono?1.2:1.7);if(a.hair==='Long'||a.hair==='Bob'){for(let s of [-1,1])line('M'+(256+s*90)+' 152 Q'+(256+s*105)+' 226 '+(256+s*99)+' 282',hairHi,2.5)}}}
+// glasses
+let g=a.glasses;if(g!=='None'){let gy=226,col=st.mono?'#302b2b':g==='Aviator'?ac:darken(ac,.60),lens=g==='Shades'?'#252633e8':'#ffffff18';line('M226 222 Q256 209 286 222 M157 217 L176 223 M336 223 L355 217',col,3.3);
+if(g==='Round'){ellipse(201,gy,29,26,lens,col,3.4);ellipse(311,gy,29,26,lens,col,3.4)}
+if(g==='Square'||g==='Shades'){rect(172,205,58,43,9,lens,col,3.6);rect(282,205,58,43,9,lens,col,3.6)}
+if(g==='Aviator'){for(let x of [201,311])path('M'+(x-31)+' 207 Q'+x+' 199 '+(x+31)+' 207 Q'+(x+27)+' 249 '+x+' 253 Q'+(x-27)+' 249 '+(x-31)+' 207 Z',lens,col,3)}
+if(g==='Cat-eye'){for(let x of [201,311])path('M'+(x-33)+' 203 L'+(x+33)+' 203 Q'+(x+23)+' 253 '+x+' 249 Q'+(x-23)+' 253 '+(x-33)+' 203Z',lens,col,3.4)}
+if(g==='Shades'){line('M180 225 l28 -17 M290 225 l28 -17','#ffffff5e',2)}}
+// earrings
+for(let sideE of [-1,1]){let xx=256+sideE*(side+8),yy=264;if(a.earrings==='Studs'){ellipse(xx,yy,5,5,ac,ink,1)}if(a.earrings==='Hoops'||(a.earrings==='Single hoop'&&sideE===-1)){ellipse(xx,yy+9,7,13,null,ac,4);ellipse(xx,yy+9,7,13,null,darken(ac,.24),.8)}if(a.earrings==='Drop'){ellipse(xx,yy,3.5,3.5,ac);path('M'+xx+' '+(yy+4)+' l-6 14 6 5 6 -5Z',ac,ink,1)}}
+// hats, headphones
+if(a.headwear==='Beanie'){path('M137 151 Q133 77 178 53 Q256 17 334 53 Q379 77 375 151 Z',st.shade?grad(160,40,350,150,lighten(ac,.21),darken(ac,.18)):ac);rect(135,129,242,32,10,darken(ac,.08));for(let x=148;x<368;x+=13)line('M'+x+' 136 v18',darken(ac,.25),1.3);ellipse(256,36,15,14,ac)}
+if(a.headwear==='Cap'){path('M140 139 Q141 76 211 62 Q306 41 355 102 L370 142Z',ac);path('M140 139 Q241 111 373 141 Q400 147 390 161 Q262 172 140 151Z',darken(ac,.13));line('M253 64 Q218 92 215 123',darken(ac,.27),2);ellipse(256,62,8,4,ac)}
+if(a.headwear==='Beret'){path('M134 115 Q126 64 224 52 Q290 27 355 69 Q389 94 373 131 Q258 151 139 139Z',ac);rect(145,126,225,16,7,darken(ac,.16));line('M258 53 l5 -12',ink,3)}
+if(a.headwear==='Headband'){path('M145 164 Q247 135 366 164 L365 179 Q257 151 147 181Z',ac,ink,st.w);ellipse(256,163,6,6,lighten(ac,.2))}
+if(a.headwear==='Headphones'){line('M135 230 V162 Q135 78 256 78 Q377 78 377 162 V230',darken(ac,.25),11);line('M135 192 V162 Q135 78 256 78 Q377 78 377 162 V192',ac,7);for(let x of [123,367]){rect(x,204,23,65,9,ac,ink,2);rect(x+8,211,14,51,5,darken(ac,.35),null)}}
+c.restore();c.setTransform(1,0,0,1,0,0);
+if(pixel){let ct=target.getContext('2d');ct.setTransform(1,0,0,1,0,0);ct.clearRect(0,0,target.width,target.height);ct.imageSmoothingEnabled=false;ct.drawImage(work,0,0,target.width,target.height);ct.imageSmoothingEnabled=true}
+}
+const sections=[
+{id:'face',label:'Face',icon:'face',groups:[['shape','Face shape'],['skin','Skin tone',skin],['nose','Nose'],['mouth','Expression'],['marks','Face details']]},
+{id:'hair',label:'Hair',icon:'hair',groups:[['hair','Hairstyle'],['hairColor','Hair color',hairColors],['beard','Facial hair']]},
+{id:'eyes',label:'Eyes',icon:'eyes',groups:[['eyes','Eye shape'],['eyeColor','Eye color',eyeColors],['brows','Eyebrows']]},
+{id:'clothing',label:'Clothes',icon:'shirt',groups:[['outfit','Outfit'],['clothesColor','Outfit color',clothesColors]]},
+{id:'accessories',label:'Extras',icon:'glasses',groups:[['glasses','Glasses'],['headwear','Headwear'],['earrings','Earrings'],['accentColor','Accessory color',['#d9b05c','#b7b7b9','#272a33','#ee8a9b','#b75b4e','#8f9db7','#e5dfd7','#4d7569','#a37cc0']]]},
+{id:'background',label:'Scene',icon:'background',groups:[['background','Background'],['bgColor','Background color',backColors],['zoom','Portrait zoom']]}
+];
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const display=(v)=>typeof v==='string'&&v.startsWith('#')?v.toUpperCase():String(v);
+let notifyTimer;
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function update(next,refresh=true){next=normalize(next);if(JSON.stringify(next)===JSON.stringify(state))return;history.push(clone(state));if(history.length>80)history.shift();future=[];state=next;render(refresh);if(!storage.set('av-current-v1',state))toast('Device storage is unavailable. Export to keep your work.')}
+function change(key,val){update({...state,[key]:val})}
+function render(refresh=true){drawAvatar($('avatar'),state);drawAvatar($('miniAvatar'),state);$('miniStyle').textContent=state.style;$('stage').classList.toggle('transparent',state.background==='Transparent');$('styleTag').textContent=state.style;$('avatarName').textContent=state.name;$('undo').disabled=!history.length;$('redo').disabled=!future.length;renderStyles();if(refresh)renderEditor()}
+function restore(from,to){if(!from.length)return;to.push(clone(state));state=from.pop();render();storage.set('av-current-v1',state)}
+function thumb(a,size=120,config={}){let cv=el('canvas');cv.width=cv.height=size;cv.setAttribute('aria-hidden','true');drawAvatar(cv,a,config);return cv}
+function renderStyles(){let grid=$('styles');grid.replaceChildren();for(let name of Object.keys(S)){let b=el('button','style-btn'+(name===state.style?' selected':''));b.type='button';b.setAttribute('aria-pressed',name===state.style);b.append(thumb({...state,style:name,zoom:113,background:'Solid',bgColor:'#e9d9c8'},112),el('span','',name));b.onclick=()=>change('style',name);grid.append(b)}}
+function renderTabs(){let n=$('tabs');n.replaceChildren();sections.forEach(s=>{let b=el('button','tab'+(s.id===active?' active':''));b.type='button';b.setAttribute('aria-current',s.id===active?'true':'false');b.innerHTML=icon(s.icon);b.append(el('span','',s.label));b.onclick=()=>{active=s.id;renderTabs();renderEditor()};n.append(b)})}
+function renderEditor(){let sec=sections.find(s=>s.id===active),root=$('editor');root.replaceChildren();
+for(let [key,title,colors] of sec.groups){let group=el('section','group'),heading=el('div','grouphead'),h=el('h3','',title),value=el('span','',key==='zoom'?state[key]+'%':display(state[key]));heading.append(h,value);group.append(heading)
+if(colors){let list=el('div','swatches');for(let col of colors){let b=el('button','swatch'+(state[key]===col?' selected':''));b.title=col;b.type='button';b.style.background=col;b.setAttribute('aria-label',title+' '+col);b.setAttribute('aria-pressed',state[key]===col);b.onclick=()=>change(key,col);list.append(b)}let b=el('label','swatch custom');b.title='Choose custom color';b.append(el('span','','+'));let inp=el('input');inp.type='color';inp.value=state[key];inp.setAttribute('aria-label','Custom '+title.toLowerCase());inp.addEventListener('input',()=>{let next={...state,[key]:inp.value};drawAvatar($('avatar'),next);drawAvatar($('miniAvatar'),next);value.textContent=inp.value.toUpperCase()});inp.addEventListener('change',()=>change(key,inp.value));b.append(inp);list.append(b);group.append(list)}
+else if(key==='zoom'){let wrap=el('div','inline-control'),inp=el('input'),out=el('output','',state.zoom+'%');inp.type='range';inp.min=80;inp.max=125;inp.value=state.zoom;inp.setAttribute('aria-label','Portrait zoom');inp.oninput=()=>{drawAvatar($('avatar'),{...state,zoom:+inp.value});drawAvatar($('miniAvatar'),{...state,zoom:+inp.value});out.textContent=inp.value+'%';value.textContent=inp.value+'%'};inp.onchange=()=>change('zoom',+inp.value);wrap.append(inp,out);group.append(wrap)}
+else{let list=el('div','tiles');for(let val of opts[key]){let b=el('button','tile'+(state[key]===val?' selected':''));b.type='button';b.setAttribute('aria-label',title+': '+val);b.setAttribute('aria-pressed',state[key]===val);let a={...state,[key]:val,zoom:100};if(key!=='background'){a.background='Solid';a.bgColor='#ede4d6'}
+if(key==='shape'||key==='nose'||key==='mouth'||key==='eyes'||key==='brows'||key==='marks'){a.hair=a.hair==='Bald'?'Bald':'Buzz cut';a.glasses='None';a.headwear='None';a.earrings='None';if(key!=='marks')a.marks='None';if(key!=='mouth')a.beard='None';a.zoom=120}
+if(key==='hair'){a.headwear='None';a.zoom=113}
+if(key==='beard'){a.headwear='None';a.glasses='None';a.zoom=116}
+if(key==='outfit'){a.zoom=90}
+if(key==='glasses'||key==='earrings')a.zoom=110;
+let cv=thumb(a,132);b.append(cv,el('span','',val));b.onclick=()=>change(key,val);list.append(b)}group.append(list)}
+root.append(group)}}
+function renderGallery(){let list=$('galleryList');list.replaceChildren();$('galleryEmpty').hidden=saved.length>0;saved.forEach(item=>{let box=el('div','saved'),b=el('button','load');b.type='button';b.append(thumb(item.state,150),el('span','',item.state.name));b.onclick=()=>{update(item.state);toast('Loaded '+item.state.name)};let del=el('button','remove','×');del.type='button';del.setAttribute('aria-label','Delete '+item.state.name);del.onclick=()=>{saved=saved.filter(x=>x.id!==item.id);storage.set('av-gallery-v1',saved);renderGallery();toast('Avatar removed')};box.append(b,del);list.append(box)})}
+function showGallery(){ $('gallery').hidden=false;$('galleryToggle').setAttribute('aria-expanded','true');renderGallery()}
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)]}
+$('backPreview').onclick=()=>$('stage').scrollIntoView({behavior:'smooth',block:'center'});
+$('random').onclick=()=>{let n={...defaults,name:'Untitled avatar',style:rand(Object.keys(S)),skin:rand(skin),hairColor:rand(hairColors),eyeColor:rand(eyeColors),clothesColor:rand(clothesColors),bgColor:rand(backColors),accentColor:rand(['#d9b05c','#b7b7b9','#272a33','#ee8a9b','#b75b4e','#8f9db7'])};for(let k in opts)n[k]=rand(opts[k]);if(Math.random()<.55)n.beard='None';if(Math.random()<.6)n.headwear='None';if(Math.random()<.45)n.glasses='None';if(n.background==='Transparent')n.background='Halo';update(n);toast('A new look!')};
+$('undo').onclick=()=>restore(history,future);$('redo').onclick=()=>restore(future,history);
+$('reset').onclick=()=>{if(confirm('Reset your current avatar? Your saved collection will stay.')){update(defaults);toast('Avatar reset')}};
+$('clearSection').onclick=()=>{let n={...state};sections.find(s=>s.id===active).groups.forEach(([key])=>n[key]=defaults[key]);update(n);toast('Section reset')};
+$('galleryToggle').onclick=()=>{let show=$('gallery').hidden;if(show){showGallery();$('gallery').scrollIntoView({behavior:'smooth',block:'nearest'})}else{$('gallery').hidden=true;$('galleryToggle').setAttribute('aria-expanded','false')}};
+$('save').onclick=()=>{$('nameInput').value=state.name===defaults.name?'':state.name;$('saveDialog').showModal();$('nameInput').focus()};
+$('saveForm').onsubmit=e=>{e.preventDefault();let name=$('nameInput').value.trim();if(!name)return;let next=normalize({...state,name});let item={id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),state:next};let collection=[item,...saved].slice(0,40);if(!storage.set('av-gallery-v1',collection)){toast('Could not save — storage is unavailable.');return}saved=collection;update(next);$('saveDialog').close();showGallery();toast('Saved to your collection')};
+$('exportTop').onclick=()=>$('exportDialog').showModal();
+$('exportFormat').onchange=()=>$('imageOptions').hidden=$('exportFormat').value==='json';
+function download(blob,name){let url=URL.createObjectURL(blob);let a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+$('exportForm').onsubmit=e=>{e.preventDefault();let name=(state.name==='Untitled avatar'?'avatarverse':state.name).replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,60)||'avatarverse';if($('exportFormat').value==='json'){download(new Blob([JSON.stringify({version:1,avatar:state},null,2)],{type:'application/json'}),name+'.json');toast('Avatar data exported')}else{let size=Number($('exportSize').value),cv=el('canvas');cv.width=cv.height=size;drawAvatar(cv,state,{transparent:$('transparent').checked});cv.toBlob(blob=>{if(blob){download(blob,name+'.png');toast('PNG exported')}else toast('Unable to export image')},'image/png')}$('exportDialog').close()};
+for(let b of document.querySelectorAll('[data-close]'))b.onclick=()=>$(b.dataset.close).close();
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{let file=$('importFile').files[0];if(!file)return;try{if(file.size>100000)throw Error();let parsed=JSON.parse(await file.text());if(!parsed||parsed.version!==1||!parsed.avatar||!Object.hasOwn(S,parsed.avatar.style))throw Error();update(parsed.avatar);toast('Avatar imported')}catch{toast('Invalid AvatarVerse JSON file')}$('importFile').value=''};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();restore(e.shiftKey?future:history,e.shiftKey?history:future)}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();restore(future,history)}});
+renderTabs();render();renderGallery();
+</script>
+</body>
+</html>
